@@ -211,6 +211,7 @@ h1, h2, h3, p { margin-top: 0; }
 .format-list span { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: var(--mist-50); color: var(--forest-800); font-size: 11px; }
 .format-list svg { color: var(--forest-800); }
 .detail-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 14px; }
+.detail-contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .detail-cta { margin-top: 0; }
 .back-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--forest-800); font-size: 12px; }
 .status-page { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; max-width: 720px; }

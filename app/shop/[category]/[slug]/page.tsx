@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, Check, MessageCircle } from 'lucide-react'
+import { ArrowLeft, Check, MessageCircle, Phone } from 'lucide-react'
 import { OutletSelector } from '@/components/shared/outlet-selector'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 import { getPublicAvailability, resolveAvailability } from '@/lib/availability'
@@ -46,6 +46,9 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
   const price = product.data.priceNgn === null
     ? 'Call for price'
     : `${new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(product.data.priceNgn)}${product.data.priceIsEstimate ? ' (estimate)' : ''}`
+  const formatSummary = product.data.formats.length > 0 ? ` (${product.data.formats.join(' / ')})` : ''
+  const whatsappText = encodeURIComponent(`Hello, I'd like to ask about ${product.data.name}${formatSummary}.`)
+  const whatsappDigits = selectedOutlet ? selectedOutlet.data.whatsappE164.replace(/\D/g, '') : ''
 
   return (
     <main className="site-shell page-section product-detail-page">
@@ -89,8 +92,23 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
           )}
           <div className="detail-actions">
             <Link href={`/order?product=${product.slug}`} className="button button-primary detail-cta">
-              <MessageCircle aria-hidden="true" size={17} /> Ask an outlet about this
+              Order this item
             </Link>
+            {selectedOutlet && (
+              <div className="detail-contact-row">
+                <a href={`tel:${selectedOutlet.data.phoneE164}`} className="button button-secondary">
+                  <Phone aria-hidden="true" size={17} /> Call {selectedOutlet.data.name}
+                </a>
+                <a
+                  href={`https://wa.me/${whatsappDigits}?text=${whatsappText}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="button button-secondary"
+                >
+                  <MessageCircle aria-hidden="true" size={17} /> WhatsApp
+                </a>
+              </div>
+            )}
             <Link href={`/shop/${product.data.category}`} className="back-link"><ArrowLeft aria-hidden="true" size={15} /> Back to {categoryLabels[product.data.category]}</Link>
           </div>
         </div>

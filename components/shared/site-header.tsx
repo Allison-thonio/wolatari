@@ -28,6 +28,7 @@ export async function SiteHeader() {
           <nav className="main-nav" aria-label="Main navigation">
             <Link href="/shop">Shop</Link>
             <Link href="/outlets">Our outlets</Link>
+            <Link href="/about">About</Link>
             <Link href="/#ordering">How to order</Link>
           </nav>
           <Link href="/order" className="header-cta">

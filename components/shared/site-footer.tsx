@@ -25,7 +25,9 @@ export async function SiteFooter() {
             <h2>Get in touch</h2>
             {primaryOutlet && <a href={`tel:${primaryOutlet.data.phoneE164}`}>Call the farm</a>}
             <Link href="/order">Order now</Link>
+            <Link href="/about">About</Link>
             <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
           </div>
         </div>
       </div>

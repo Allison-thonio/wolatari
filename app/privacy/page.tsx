@@ -1,10 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
+import { buildPageMetadata } from '@/lib/site'
+
+export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy',
-  description: 'How product enquiries are handled on the Wolatari Farms website.',
-}
+  description: 'How orders and contact details are handled on the Wolatari Farms website.',
+  canonical: '/privacy',
+})
 
 export default function PrivacyPage() {
   return (

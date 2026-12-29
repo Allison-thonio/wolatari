@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { OutletCard } from '@/components/shared/outlet-card'
 import { getOutlets } from '@/lib/data'
+import { buildPageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Outlets',
   description: 'Find Wolatari Multipurpose Farms in Elebele, Azikoro and Otueke. Call or WhatsApp an outlet to confirm directions and product availability.',
-}
+  canonical: '/outlets',
+})
 
 export default async function OutletsPage() {
   const outlets = await getOutlets()

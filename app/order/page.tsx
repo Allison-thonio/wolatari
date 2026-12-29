@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { OrderInquiryForm } from '@/components/shared/order-inquiry-form'
 import { getOutlets, getProducts } from '@/lib/data'
+import { buildPageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Make an enquiry',
-  description: 'Send a product enquiry to the Wolatari outlet of your choice using WhatsApp.',
-}
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Place an order',
+  description: 'Send your order to the Wolatari outlet of your choice using WhatsApp.',
+  canonical: '/order',
+})
 
 type OrderPageProps = {
   searchParams: Promise<{ product?: string | string[] }>

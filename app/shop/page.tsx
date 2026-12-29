@@ -5,11 +5,13 @@ import { ProductCard } from '@/components/shared/product-card'
 import { getPublicAvailability, resolveAvailability } from '@/lib/availability'
 import { getOutlets, getProducts } from '@/lib/data'
 import { getSelectedOutlet } from '@/lib/outlet-cookie'
+import { buildPageMetadata } from '@/lib/site'
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: 'Shop',
   description: 'Browse poultry, fish and eggs from Wolatari Multipurpose Farms in Bayelsa. Contact an outlet to confirm current prices and availability.',
-}
+  canonical: '/shop',
+})
 
 const categories = [
   { slug: 'all', label: 'All products' },

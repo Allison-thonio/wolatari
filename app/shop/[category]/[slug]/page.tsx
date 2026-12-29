@@ -8,6 +8,7 @@ import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 import { getPublicAvailability, resolveAvailability } from '@/lib/availability'
 import { getOutlets, getProduct, getProducts } from '@/lib/data'
 import { getSelectedOutlet } from '@/lib/outlet-cookie'
+import { buildPageMetadata } from '@/lib/site'
 
 const categoryLabels = { poultry: 'Poultry', fish: 'Fish', eggs: 'Eggs' } as const
 
@@ -23,11 +24,11 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category, slug } = await params
   const product = await getProduct(slug)
   if (!product || product.data.category !== category) return { title: 'Product' }
-  return {
+  return buildPageMetadata({
     title: product.data.name,
     description: product.data.description,
-    alternates: { canonical: `/shop/${category}/${slug}` },
-  }
+    canonical: `/shop/${category}/${slug}`,
+  })
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ category: string; slug: string }> }) {

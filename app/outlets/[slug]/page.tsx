@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { getOutlet, getOutlets } from '@/lib/data'
-import { getSiteUrl } from '@/lib/site'
+import { getSiteUrl, buildPageMetadata } from '@/lib/site'
 
 export async function generateStaticParams() {
   const outlets = await getOutlets()
@@ -13,11 +13,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const outlet = await getOutlet(slug)
-  return {
-    title: outlet ? outlet.data.name : 'Outlet',
-    description: outlet ? `${outlet.data.name}, ${outlet.data.address}. Call to confirm availability and collection details.` : 'Wolatari Multipurpose Farms outlet details.',
-    alternates: outlet ? { canonical: `/outlets/${outlet.slug}` } : undefined,
-  }
+  if (!outlet) return { title: 'Outlet' }
+  return buildPageMetadata({
+    title: outlet.data.name,
+    description: `${outlet.data.name}, ${outlet.data.address}. Call to confirm availability and collection details.`,
+    canonical: `/outlets/${outlet.slug}`,
+  })
 }
 
 export default async function OutletPage({ params }: { params: Promise<{ slug: string }> }) {

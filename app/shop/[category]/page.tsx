@@ -5,6 +5,7 @@ import { ProductCard } from '@/components/shared/product-card'
 import { getPublicAvailability, resolveAvailability } from '@/lib/availability'
 import { getOutlets, getProducts } from '@/lib/data'
 import { getSelectedOutlet } from '@/lib/outlet-cookie'
+import { buildPageMetadata } from '@/lib/site'
 
 const categoryLabels = {
   poultry: 'Poultry',
@@ -24,11 +25,11 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category } = await params
   if (!Object.hasOwn(categoryLabels, category)) return { title: 'Shop' }
   const title = categoryLabels[category as Category]
-  return {
+  return buildPageMetadata({
     title,
     description: `Browse ${title.toLowerCase()} from Wolatari Multipurpose Farms. Contact an outlet to confirm price and availability.`,
-    alternates: { canonical: `/shop/${category}` },
-  }
+    canonical: `/shop/${category}`,
+  })
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

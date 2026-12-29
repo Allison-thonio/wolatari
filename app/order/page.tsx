@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { OrderFormSkeleton } from '@/components/shared/order-form-skeleton'
 import { OrderInquiryForm } from '@/components/shared/order-inquiry-form'
 import { getOutlets, getProducts } from '@/lib/data'
 import { buildPageMetadata } from '@/lib/site'
@@ -44,7 +45,7 @@ export default async function OrderPage({ searchParams }: OrderPageProps) {
           />
         </div>
       ) : (
-        <div className="empty-catalogue"><p>Product and outlet information is being updated.</p></div>
+        <OrderFormSkeleton />
       )}
     </main>
   )

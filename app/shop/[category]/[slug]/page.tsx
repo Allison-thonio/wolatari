@@ -48,7 +48,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
           )}
         </div>
         <div className="product-detail-copy">
-          <p className="eyebrow">{categoryLabels[product.data.category]}</p>
+          <p className="product-category">{categoryLabels[product.data.category]}</p>
           <h1>{product.data.name}</h1>
           <p className="product-detail-description">{product.data.description}</p>
           <p className="detail-price">{price}</p>

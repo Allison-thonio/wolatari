@@ -13,7 +13,6 @@ export default async function OutletsPage() {
   return (
     <main className="site-shell page-section">
       <div className="page-intro">
-        <p className="eyebrow">Come and talk to us</p>
         <h1>Find a Wolatari outlet.</h1>
         <p>Call or message the outlet before visiting to confirm product availability and collection details.</p>
       </div>

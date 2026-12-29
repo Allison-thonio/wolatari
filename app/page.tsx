@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowDown, ArrowUpRight, Sprout } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { CategoryTile } from '@/components/shared/category-tile'
 import { OutletCard } from '@/components/shared/outlet-card'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
@@ -19,7 +19,6 @@ export default async function HomePage() {
     <main>
       <section className="site-shell hero-section">
         <div className="hero-copy">
-          <p className="eyebrow"><Sprout aria-hidden="true" size={17} /> From Elebele, Yenagoa</p>
           <h1>Fresh from our farm in Yenagoa.</h1>
           <p className="hero-description">Find poultry, fish and eggs from Wolatari Multipurpose Farms. Ask your nearest outlet about today&apos;s availability and prices.</p>
           <div className="hero-actions">
@@ -41,7 +40,6 @@ export default async function HomePage() {
         <div className="site-shell">
           <div className="section-heading section-heading-row">
             <div>
-              <p className="eyebrow">What we raise</p>
               <h2>Good food, grown here.</h2>
             </div>
             <Link href="/shop" className="text-link">View all products <ArrowUpRight aria-hidden="true" size={17} /></Link>
@@ -63,7 +61,6 @@ export default async function HomePage() {
         <section className="site-shell featured-section">
           <div className="section-heading section-heading-row">
             <div>
-              <p className="eyebrow">Straight from the catalogue</p>
               <h2>Ask about what you need.</h2>
             </div>
             <Link href="/shop" className="text-link">Browse the catalogue <ArrowUpRight aria-hidden="true" size={17} /></Link>
@@ -77,7 +74,6 @@ export default async function HomePage() {
       <section className="ordering-section" id="ordering">
         <div className="site-shell ordering-inner">
           <div className="ordering-intro">
-            <p className="eyebrow">A simple way to order</p>
             <h2>Talk to the outlet. We&apos;ll take it from there.</h2>
             <p>Prices and availability can change. Send an enquiry to your chosen outlet and confirm the details directly with the team.</p>
             <Link href="/order" className="button button-light">Start an enquiry</Link>
@@ -93,7 +89,6 @@ export default async function HomePage() {
       <section className="site-shell outlets-section">
         <div className="section-heading section-heading-row">
           <div>
-            <p className="eyebrow">Find us in Bayelsa</p>
             <h2>Three places to reach us.</h2>
           </div>
           <Link href="/outlets" className="text-link">All outlet details <ArrowUpRight aria-hidden="true" size={17} /></Link>
@@ -106,7 +101,6 @@ export default async function HomePage() {
       <section className="closing-cta">
         <div className="site-shell closing-inner">
           <div>
-            <p className="eyebrow">Wolatari Multipurpose Farms</p>
             <h2>Looking for something fresh?</h2>
           </div>
           <Link href="/order" className="button button-primary">Ask an outlet <ArrowUpRight aria-hidden="true" size={17} /></Link>

@@ -21,7 +21,6 @@ export default async function ShopPage() {
   return (
     <main className="site-shell page-section">
       <div className="page-intro">
-        <p className="eyebrow">The Wolatari catalogue</p>
         <h1>Browse what&apos;s on the farm.</h1>
         <p>Prices and outlet availability are confirmed by phone or WhatsApp. Items without a listed price are shown as “Call for price”.</p>
       </div>

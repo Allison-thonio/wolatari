@@ -39,7 +39,6 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     <main className="site-shell page-section">
       <div className="breadcrumb"><Link href="/shop">Shop</Link><span aria-hidden="true">/</span><span>{categoryLabels[selectedCategory]}</span></div>
       <div className="page-intro compact-intro">
-        <p className="eyebrow">Wolatari catalogue</p>
         <h1>{categoryLabels[selectedCategory]} from our farm.</h1>
         <p>Ask an outlet to confirm current availability, format and price.</p>
       </div>

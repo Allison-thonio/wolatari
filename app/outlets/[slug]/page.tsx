@@ -51,7 +51,7 @@ export default async function OutletPage({ params }: { params: Promise<{ slug: s
       <Link href="/outlets" className="back-link"><ArrowLeft aria-hidden="true" size={15} /> All outlets</Link>
       <div className="outlet-detail-card">
         <div className="outlet-detail-copy">
-          <p className="eyebrow">{outlet.data.kind === 'farm' ? 'Wolatari farm' : 'Wolatari sales outlet'}</p>
+          <p className="outlet-kind">{outlet.data.kind === 'farm' ? 'Wolatari farm' : 'Wolatari sales outlet'}</p>
           <h1>{outlet.data.name}</h1>
           <p className="outlet-detail-address"><MapPin aria-hidden="true" size={18} />{outlet.data.address}</p>
           <p className="detail-note">

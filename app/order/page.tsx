@@ -23,7 +23,6 @@ export default async function OrderPage({ searchParams }: OrderPageProps) {
   return (
     <main className="site-shell page-section order-page">
       <div className="page-intro compact-intro">
-        <p className="eyebrow">A direct line to the farm</p>
         <h1>Tell us what you need.</h1>
         <p>This prepares a message to your chosen outlet. They can confirm price, availability and collection with you.</p>
       </div>

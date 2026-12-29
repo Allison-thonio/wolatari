@@ -3,7 +3,6 @@ import Link from 'next/link'
 export default function NotFound() {
   return (
     <main className="site-shell page-section status-page">
-      <p className="eyebrow">Page not found</p>
       <h1>We couldn&apos;t find that page.</h1>
       <p className="status-copy">
         The link may be out of date or moved. Browse our farm catalogue or find your nearest Wolatari outlet.

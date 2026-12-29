@@ -106,9 +106,86 @@ test('external links use explicit noopener noreferrer', () => {
   for (const relPath of [
     ['components', 'shared', 'outlet-card.tsx'],
     ['app', 'outlets', '[slug]', 'page.tsx'],
+    ['app', 'shop', '[category]', '[slug]', 'page.tsx'],
   ]) {
     const src = readFileSync(join(process.cwd(), ...relPath), 'utf8')
     assert.doesNotMatch(src, /rel="noreferrer"/)
     assert.match(src, /rel="noopener noreferrer"/)
   }
+})
+
+test('headings have no accent/italic wrappers and no eyebrow labels remain', () => {
+  const routes = [
+    ['app', 'page.tsx'],
+    ['app', 'shop', 'page.tsx'],
+    ['app', 'shop', '[category]', 'page.tsx'],
+    ['app', 'shop', '[category]', '[slug]', 'page.tsx'],
+    ['app', 'outlets', 'page.tsx'],
+    ['app', 'outlets', '[slug]', 'page.tsx'],
+    ['app', 'order', 'page.tsx'],
+    ['app', 'privacy', 'page.tsx'],
+    ['app', 'about', 'page.tsx'],
+    ['app', 'terms', 'page.tsx'],
+    ['app', 'not-found.tsx'],
+    ['app', 'error.tsx'],
+  ]
+  for (const rel of routes) {
+    const src = readFileSync(join(process.cwd(), ...rel), 'utf8')
+    assert.doesNotMatch(src, /<h[1-3][^>]*>[\s\S]*?<em>/, `${rel.join('/')} has <em> inside heading`)
+    assert.doesNotMatch(src, /className="eyebrow"/, `${rel.join('/')} has eyebrow label`)
+  }
+})
+
+test('order copy uses "order" (no leftover enquiry or arrow button glyphs)', () => {
+  const files = [
+    ['components', 'shared', 'site-header.tsx'],
+    ['components', 'shared', 'site-footer.tsx'],
+    ['components', 'shared', 'order-inquiry-form.tsx'],
+    ['app', 'page.tsx'],
+    ['app', 'order', 'page.tsx'],
+    ['app', 'privacy', 'page.tsx'],
+  ]
+  for (const rel of files) {
+    const src = readFileSync(join(process.cwd(), ...rel), 'utf8')
+    assert.doesNotMatch(src, /enquir/i, `${rel.join('/')} still contains enquiry`)
+    assert.doesNotMatch(src, /↗|→/, `${rel.join('/')} contains arrow glyph`)
+  }
+  const header = readFileSync(join(process.cwd(), 'components', 'shared', 'site-header.tsx'), 'utf8')
+  assert.match(header, /Order now/)
+})
+
+test('eggs slug uses farm-eggs with permanent redirect from old URL', () => {
+  const files = readdirSync(PRODUCTS_DIR).filter((f) => f.endsWith('.md'))
+  assert.ok(files.includes('farm-eggs.md'), 'Expected farm-eggs.md')
+  assert.ok(!files.includes('eggs.md'), 'Old eggs.md should be removed')
+  const config = readFileSync(join(process.cwd(), 'next.config.mjs'), 'utf8')
+  assert.match(config, /\/shop\/eggs\/eggs/)
+  assert.match(config, /\/shop\/eggs\/farm-eggs/)
+  assert.match(config, /permanent:\s*true/)
+})
+
+test('missing availability rows safely resolve to Ask (never Available)', () => {
+  const availabilitySrc = readFileSync(join(process.cwd(), 'lib', 'availability.ts'), 'utf8')
+  assert.match(availabilitySrc, /matching\.length === 0/)
+  assert.match(availabilitySrc, /Ask the farm/)
+  assert.match(availabilitySrc, /Ask \$\{shortName\}/)
+})
+
+test('product detail page includes Call and WhatsApp actions and single card link', () => {
+  const productPage = readFileSync(join(process.cwd(), 'app', 'shop', '[category]', '[slug]', 'page.tsx'), 'utf8')
+  assert.match(productPage, /tel:\$\{selectedOutlet\.data\.phoneE164\}/)
+  assert.match(productPage, /https:\/\/wa\.me\/\$\{whatsappDigits\}\?text=\$\{whatsappText\}/)
+  const card = readFileSync(join(process.cwd(), 'components', 'shared', 'product-card.tsx'), 'utf8')
+  assert.equal((card.match(/<Link\b/g) || []).length, 1, 'ProductCard should have exactly one <Link>')
+  assert.match(card, /aria-label=\{`View \$\{data\.name\}`\}/)
+})
+
+test('about and terms pages exist and are linked from nav/footer/sitemap', () => {
+  const header = readFileSync(join(process.cwd(), 'components', 'shared', 'site-header.tsx'), 'utf8')
+  const footer = readFileSync(join(process.cwd(), 'components', 'shared', 'site-footer.tsx'), 'utf8')
+  const sitemap = readFileSync(join(process.cwd(), 'app', 'sitemap.ts'), 'utf8')
+  assert.match(header, /href="\/about"/)
+  assert.match(footer, /href="\/terms"/)
+  assert.match(sitemap, /\/about/)
+  assert.match(sitemap, /\/terms/)
 })

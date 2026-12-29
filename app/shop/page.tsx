@@ -64,7 +64,7 @@ export default async function ShopPage() {
           ))}
         </div>
       ) : (
-        <div className="empty-catalogue"><p>The catalogue is being updated.</p><Link href="/outlets">Contact an outlet <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <div className="empty-catalogue"><p>No products are listed yet.</p><Link href="/outlets">Contact an outlet <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
       )}
     </main>
   )

@@ -31,7 +31,7 @@ export function ProductCard({
 
   return (
     <article className={`product-card${availabilityState === 'unavailable' ? ' is-unavailable' : ''}`}>
-      <Link href={href} className="product-card-visual" tabIndex={-1} aria-hidden="true">
+      <div className="product-card-visual" aria-hidden="true">
         {data.image ? (
           <span className="product-image-wrap">
             <Image src={data.image} alt="" width={640} height={480} sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 33vw" />
@@ -42,16 +42,20 @@ export function ProductCard({
         {data.formats.length > 0 && (
           <span className="format-chip">{data.formats.join(' · ')}</span>
         )}
-      </Link>
+      </div>
       <div className="product-card-body">
         <div className="product-card-heading">
           <div>
             <p className="product-category">{categoryNames[data.category]}</p>
-            <h3><Link href={href}>{data.name}</Link></h3>
+            <h3>
+              <Link href={href} className="product-card-link" aria-label={`View ${data.name}`}>
+                {data.name}
+              </Link>
+            </h3>
           </div>
-          <Link href={href} className="round-link" tabIndex={-1} aria-hidden="true">
+          <span className="round-link" aria-hidden="true">
             <ArrowUpRight aria-hidden="true" size={18} />
-          </Link>
+          </span>
         </div>
         <p className="product-description">{data.description}</p>
         <div className="product-card-bottom">

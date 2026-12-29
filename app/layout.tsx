@@ -3,8 +3,11 @@ import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { SiteFooter } from '@/components/shared/site-footer'
 import { SiteHeader } from '@/components/shared/site-header'
+import { MobileBottomBar } from '@/components/mobile/mobile-bottom-bar'
 import { MobileNav } from '@/components/mobile/mobile-nav'
 import { getOutlets } from '@/lib/data'
+import { OUTLET_COOKIE_NAME } from '@/lib/outlet-cookie'
+import { cookies } from 'next/headers'
 import { getSiteUrl } from '@/lib/site'
 import './globals.css'
 import '@/components/mobile/mobile.css'
@@ -61,7 +64,12 @@ function getOutletArea(address: string): string {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const outlets = await getOutlets()
+  const [outlets, cookieStore] = await Promise.all([getOutlets(), cookies()])
+  const rawSavedOutlet = cookieStore.get(OUTLET_COOKIE_NAME)?.value
+  const savedOutletSlug =
+    rawSavedOutlet && outlets.some((outlet) => outlet.slug === rawSavedOutlet)
+      ? rawSavedOutlet
+      : null
   const mobileOutlets = outlets.map((outlet) => ({
     slug: outlet.slug,
     name: outlet.data.name,
@@ -80,6 +88,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <MobileNav outlets={mobileOutlets} />
         {children}
         <SiteFooter />
+        <MobileBottomBar outlets={mobileOutlets} savedOutletSlug={savedOutletSlug} />
         {process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { CategoryTile } from '@/components/shared/category-tile'
+import { MobileHero } from '@/components/mobile/mobile-hero'
 import { OutletCard } from '@/components/shared/outlet-card'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 import { ProductCard } from '@/components/shared/product-card'
@@ -24,7 +25,8 @@ export default async function HomePage() {
 
   return (
     <main>
-      <section className="site-shell hero-section">
+      <MobileHero />
+      <section className="desktop-only site-shell hero-section">
         <div className="hero-copy">
           <h1>Fresh from our farm in Yenagoa.</h1>
           <p className="hero-description">Find poultry, fish and eggs from Wolatari Multipurpose Farms. Ask your nearest outlet about today&apos;s availability and prices.</p>

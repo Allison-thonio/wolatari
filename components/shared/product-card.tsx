@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { ProductEntry } from '@/lib/data'
+import type { ResolvedAvailability } from '@/lib/availability'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 
 const categoryNames = {
@@ -16,12 +17,20 @@ const currency = new Intl.NumberFormat('en-NG', {
   maximumFractionDigits: 0,
 })
 
-export function ProductCard({ product }: { product: ProductEntry }) {
+export function ProductCard({
+  product,
+  availability,
+}: {
+  product: ProductEntry
+  availability?: ResolvedAvailability
+}) {
   const { data, slug } = product
   const href = `/shop/${data.category}/${slug}`
+  const availabilityLabel = availability?.label ?? 'Ask the outlet'
+  const availabilityState = availability?.state ?? 'unknown'
 
   return (
-    <article className="product-card">
+    <article className={`product-card${availabilityState === 'unavailable' ? ' is-unavailable' : ''}`}>
       <Link href={href} className="product-card-visual" tabIndex={-1} aria-hidden="true">
         {data.image ? (
           <span className="product-image-wrap">
@@ -51,8 +60,8 @@ export function ProductCard({ product }: { product: ProductEntry }) {
               ? 'Call for price'
               : `${currency.format(data.priceNgn)}${data.priceIsEstimate ? ' (est.)' : ''}`}
           </span>
-          <span className="availability-note">
-            {data.priceNgn !== null && data.priceIsEstimate ? 'Estimate · confirm price' : 'Confirm availability'}
+          <span className={`availability-note availability-${availabilityState}`}>
+            {availabilityLabel}
           </span>
         </div>
       </div>

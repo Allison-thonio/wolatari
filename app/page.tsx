@@ -4,7 +4,9 @@ import { CategoryTile } from '@/components/shared/category-tile'
 import { OutletCard } from '@/components/shared/outlet-card'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 import { ProductCard } from '@/components/shared/product-card'
+import { getPublicAvailability, resolveAvailability } from '@/lib/availability'
 import { getOutlets, getProducts } from '@/lib/data'
+import { getSelectedOutlet } from '@/lib/outlet-cookie'
 
 const categories = [
   { category: 'poultry' as const, description: 'Broilers, old layers, turkey and gizzard' },
@@ -13,7 +15,12 @@ const categories = [
 ]
 
 export default async function HomePage() {
-  const [products, outlets] = await Promise.all([getProducts(), getOutlets()])
+  const [products, outlets, availabilityRows] = await Promise.all([
+    getProducts(),
+    getOutlets(),
+    getPublicAvailability(),
+  ])
+  const selectedOutlet = await getSelectedOutlet(outlets)
 
   return (
     <main>
@@ -66,7 +73,17 @@ export default async function HomePage() {
             <Link href="/shop" className="text-link">Browse the catalogue <ArrowUpRight aria-hidden="true" size={17} /></Link>
           </div>
           <div className="product-grid">
-            {products.slice(0, 3).map((product) => <ProductCard key={product.slug} product={product} />)}
+            {products.slice(0, 3).map((product) => (
+              <ProductCard
+                key={product.slug}
+                product={product}
+                availability={
+                  selectedOutlet
+                    ? resolveAvailability(availabilityRows, selectedOutlet.slug, selectedOutlet.data.name, product.slug)
+                    : undefined
+                }
+              />
+            ))}
           </div>
         </section>
       )}

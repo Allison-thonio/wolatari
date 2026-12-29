@@ -3,8 +3,11 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Check, MessageCircle } from 'lucide-react'
+import { OutletSelector } from '@/components/shared/outlet-selector'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
-import { getProduct, getProducts } from '@/lib/data'
+import { getPublicAvailability, resolveAvailability } from '@/lib/availability'
+import { getOutlets, getProduct, getProducts } from '@/lib/data'
+import { getSelectedOutlet } from '@/lib/outlet-cookie'
 
 const categoryLabels = { poultry: 'Poultry', fish: 'Fish', eggs: 'Eggs' } as const
 
@@ -29,8 +32,16 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
 
 export default async function ProductPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
   const { category, slug } = await params
-  const product = await getProduct(slug)
+  const [product, outlets, availabilityRows] = await Promise.all([
+    getProduct(slug),
+    getOutlets(),
+    getPublicAvailability(),
+  ])
   if (!product || product.data.category !== category) notFound()
+  const selectedOutlet = await getSelectedOutlet(outlets)
+  const availability = selectedOutlet
+    ? resolveAvailability(availabilityRows, selectedOutlet.slug, selectedOutlet.data.name, product.slug)
+    : undefined
 
   const price = product.data.priceNgn === null
     ? 'Call for price'
@@ -52,6 +63,19 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
           <h1>{product.data.name}</h1>
           <p className="product-detail-description">{product.data.description}</p>
           <p className="detail-price">{price}</p>
+          {selectedOutlet && (
+            <div className="product-outlet-row">
+              <OutletSelector
+                outlets={outlets.map((outlet) => ({ slug: outlet.slug, name: outlet.data.name }))}
+                selectedSlug={selectedOutlet.slug}
+              />
+              {availability && (
+                <span className={`detail-availability availability-${availability.state}`}>
+                  {availability.label}
+                </span>
+              )}
+            </div>
+          )}
           <p className="detail-note">
             {product.data.priceNgn !== null && product.data.priceIsEstimate
               ? 'Listed price is an estimate. Final price, availability and format are confirmed by your chosen outlet.'

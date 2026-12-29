@@ -3,8 +3,11 @@ import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import type { Metadata, Viewport } from 'next'
 import { SiteFooter } from '@/components/shared/site-footer'
 import { SiteHeader } from '@/components/shared/site-header'
+import { MobileNav } from '@/components/mobile/mobile-nav'
+import { getOutlets } from '@/lib/data'
 import { getSiteUrl } from '@/lib/site'
 import './globals.css'
+import '@/components/mobile/mobile.css'
 
 const displayFont = Cormorant_Garamond({
   variable: '--font-display',
@@ -47,15 +50,34 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#F6F9F4',
+  themeColor: '#07261A',
+  viewportFit: 'cover',
   userScalable: true,
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+function getOutletArea(address: string): string {
+  const parts = address.split(',').map((p) => p.trim()).filter(Boolean)
+  return parts[parts.length - 1] ?? address
+}
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const outlets = await getOutlets()
+  const mobileOutlets = outlets.map((outlet) => ({
+    slug: outlet.slug,
+    name: outlet.data.name,
+    area: getOutletArea(outlet.data.address),
+    phoneE164: outlet.data.phoneE164,
+    whatsappE164: outlet.data.whatsappE164,
+    hoursNote: outlet.data.hoursNote,
+  }))
+
   return (
     <html lang="en" className="bg-background">
       <body className={`${displayFont.variable} ${bodyFont.variable} font-sans antialiased`}>
-        <SiteHeader />
+        <div className="desktop-only">
+          <SiteHeader />
+        </div>
+        <MobileNav outlets={mobileOutlets} />
         {children}
         <SiteFooter />
         {process.env.VERCEL === '1' && <Analytics />}

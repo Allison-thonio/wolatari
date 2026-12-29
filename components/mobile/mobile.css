@@ -555,6 +555,106 @@
   .m-outlet-btn-wide { grid-column: 1 / -1; }
   .m-outlet-btn:active { transform: scale(0.97); }
   .m-product-bar { grid-template-columns: 1.4fr 1fr 1fr; }
+
+  /* Mobile Item 5: Typography >= 16px, spacing, 48px targets, ergonomic forms */
+  .site-shell {
+    width: 100%;
+    padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right));
+  }
+  .page-section {
+    padding-top: calc(76px + env(safe-area-inset-top));
+    padding-bottom: 56px;
+  }
+  .categories-section,
+  .featured-section,
+  .ordering-section,
+  .outlets-section {
+    padding-block: 56px;
+  }
+  .section-heading h2,
+  .ordering-intro h2,
+  .closing-inner h2 {
+    font-size: clamp(32px, 8.5vw, 40px);
+    line-height: 1.08;
+  }
+  .page-intro h1,
+  .product-detail-copy h1,
+  .outlet-detail-copy h1,
+  .legal-page h1,
+  .status-page h1 {
+    font-size: clamp(36px, 10vw, 46px);
+    line-height: 1.06;
+  }
+  .page-intro > p,
+  .product-detail-description,
+  .detail-note,
+  .legal-copy,
+  .status-copy,
+  .ordering-intro > p,
+  .ordering-steps p,
+  .category-tile-caption p,
+  .footer-brand p,
+  .footer-links a,
+  .footer-links h2,
+  .footer-bottom,
+  .order-aside > p,
+  .order-aside-small,
+  .form-field,
+  .field-optional,
+  .form-privacy,
+  .form-error,
+  .text-link,
+  .back-link,
+  .breadcrumb,
+  .button,
+  .format-list span,
+  .format-list h2,
+  .outlet-detail-address,
+  .outlet-kind,
+  .product-category {
+    font-size: 16px !important;
+    line-height: 1.5;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: 16px !important;
+    min-height: 48px;
+  }
+  .button,
+  .text-link,
+  .back-link,
+  .footer-links a,
+  .breadcrumb a,
+  .category-tile-caption h3 {
+    min-height: 48px;
+  }
+  .text-link,
+  .back-link,
+  .footer-links a,
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .form-submit-wrap {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin-inline: -24px;
+    padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--white) 96%, transparent);
+    border-top: 1px solid var(--line);
+  }
+  .form-submit {
+    width: 100%;
+    min-height: 52px;
+  }
+  .category-tile-caption p,
+  .product-detail-description,
+  .legal-copy p { max-width: 36ch; }
+  .site-footer { padding-bottom: 32px; }
+  .footer-links { gap: 20px; }
+  .footer-links > div { gap: 2px; }
 }
 
 @keyframes m-overlay-in {

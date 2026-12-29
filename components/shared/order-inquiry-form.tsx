@@ -15,6 +15,7 @@ export function OrderInquiryForm({
 }) {
   const [selectedProduct, setSelectedProduct] = useState(initialProduct)
   const [selectedOutlet, setSelectedOutlet] = useState(outlets[0]?.slug ?? '')
+  const [error, setError] = useState<string | null>(null)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -25,7 +26,19 @@ export function OrderInquiryForm({
     const productName = products.find((product) => product.slug === selectedProduct)?.name ?? 'a farm product'
     const outlet = outlets.find((item) => item.slug === selectedOutlet)
 
-    if (!outlet || !name || !phone) return
+    if (!outlet) {
+      setError('Please choose an outlet before continuing.')
+      return
+    }
+    if (!name) {
+      setError('Please enter your name.')
+      return
+    }
+    if (phone.replace(/\D/g, '').length < 7) {
+      setError('Please enter a valid phone number so the outlet can reach you.')
+      return
+    }
+    setError(null)
 
     const message = [
       'Hello Wolatari Farms, I would like to place an order.',
@@ -39,7 +52,7 @@ export function OrderInquiryForm({
   }
 
   return (
-    <form className="inquiry-form" onSubmit={handleSubmit}>
+    <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
       <label className="form-field">
         <span>Choose an outlet</span>
         <select value={selectedOutlet} onChange={(event) => setSelectedOutlet(event.target.value)} required>
@@ -47,25 +60,53 @@ export function OrderInquiryForm({
         </select>
       </label>
       <label className="form-field">
-        <span>What are you asking about?</span>
+        <span>What are you ordering?</span>
         <select value={selectedProduct} onChange={(event) => setSelectedProduct(event.target.value)} required>
           {products.map((product) => <option key={product.slug} value={product.slug}>{product.name}</option>)}
         </select>
       </label>
       <label className="form-field">
         <span>Your name</span>
-        <input name="name" autoComplete="name" required maxLength={80} />
+        <input
+          name="name"
+          autoComplete="name"
+          autoCapitalize="words"
+          enterKeyHint="next"
+          required
+          maxLength={80}
+        />
       </label>
       <label className="form-field">
         <span>Phone number</span>
-        <input name="phone" type="tel" autoComplete="tel" required maxLength={32} />
+        <input
+          name="phone"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          enterKeyHint="next"
+          required
+          maxLength={32}
+        />
       </label>
       <label className="form-field">
         <span>Anything else? <span className="field-optional">Optional</span></span>
-        <textarea name="notes" rows={4} maxLength={500} placeholder="For example, the quantity or format you need." />
+        <textarea
+          name="notes"
+          rows={4}
+          enterKeyHint="send"
+          maxLength={500}
+          placeholder="For example, the quantity or format you need."
+        />
       </label>
+      {error && (
+        <p className="form-error" role="alert">
+          {error}
+        </p>
+      )}
       <p className="form-privacy">Your message opens in WhatsApp and is sent only when you choose to send it. This website does not store your details.</p>
-      <button className="button button-primary form-submit" type="submit">Continue to WhatsApp</button>
+      <div className="form-submit-wrap">
+        <button className="button button-primary form-submit" type="submit">Continue to WhatsApp</button>
+      </div>
     </form>
   )
 }

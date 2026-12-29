@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Check, MessageCircle, Phone } from 'lucide-react'
 import { getProductDescription } from '@/content/catalog'
+import { MobileProductBar } from '@/components/mobile/mobile-product-bar'
 import { OutletSelector } from '@/components/shared/outlet-selector'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 import { getPublicAvailability, resolveAvailability } from '@/lib/availability'
@@ -119,6 +120,11 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
           </div>
         </div>
       </div>
+      <MobileProductBar
+        productSlug={product.slug}
+        phoneE164={selectedOutlet?.data.phoneE164}
+        whatsappHref={selectedOutlet ? `https://wa.me/${whatsappDigits}?text=${whatsappText}` : undefined}
+      />
     </main>
   )
 }

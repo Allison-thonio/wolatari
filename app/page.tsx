@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { CategoryTile } from '@/components/shared/category-tile'
 import { MobileHero } from '@/components/mobile/mobile-hero'
+import { MobileOutletCard } from '@/components/mobile/mobile-outlet-card'
+import { MobileProductCard } from '@/components/mobile/mobile-product-card'
 import { OutletCard } from '@/components/shared/outlet-card'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 import { ProductCard } from '@/components/shared/product-card'
@@ -74,9 +76,22 @@ export default async function HomePage() {
             </div>
             <Link href="/shop" className="text-link">Browse the catalogue <ArrowUpRight aria-hidden="true" size={17} /></Link>
           </div>
-          <div className="product-grid">
+          <div className="desktop-only product-grid">
             {products.slice(0, 3).map((product) => (
               <ProductCard
+                key={product.slug}
+                product={product}
+                availability={
+                  selectedOutlet
+                    ? resolveAvailability(availabilityRows, selectedOutlet.slug, selectedOutlet.data.name, product.slug)
+                    : undefined
+                }
+              />
+            ))}
+          </div>
+          <div className="mobile-only m-product-grid">
+            {products.slice(0, 4).map((product) => (
+              <MobileProductCard
                 key={product.slug}
                 product={product}
                 availability={
@@ -112,8 +127,11 @@ export default async function HomePage() {
           </div>
           <Link href="/outlets" className="text-link">All outlet details <ArrowUpRight aria-hidden="true" size={17} /></Link>
         </div>
-        <div className="outlet-grid">
+        <div className="desktop-only outlet-grid">
           {outlets.map((outlet) => <OutletCard key={outlet.slug} outlet={outlet} />)}
+        </div>
+        <div className="mobile-only m-outlet-list">
+          {outlets.map((outlet) => <MobileOutletCard key={outlet.slug} outlet={outlet} />)}
         </div>
       </section>
 

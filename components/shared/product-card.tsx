@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { ProductEntry } from '@/lib/data'
 import type { ResolvedAvailability } from '@/lib/availability'
+import { getProductDescription } from '@/content/catalog'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 
 const categoryNames = {
@@ -28,6 +29,7 @@ export function ProductCard({
   const href = `/shop/${data.category}/${slug}`
   const availabilityLabel = availability?.label ?? 'Ask the outlet'
   const availabilityState = availability?.state ?? 'unknown'
+  const description = getProductDescription(slug, data.description)
 
   return (
     <article className={`product-card${availabilityState === 'unavailable' ? ' is-unavailable' : ''}`}>
@@ -57,7 +59,7 @@ export function ProductCard({
             <ArrowUpRight aria-hidden="true" size={18} />
           </span>
         </div>
-        <p className="product-description">{data.description}</p>
+        {description && <p className="product-description">{description}</p>}
         <div className="product-card-bottom">
           <span className="product-price">
             {data.priceNgn === null

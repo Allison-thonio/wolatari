@@ -4,7 +4,7 @@ import { defineCollection, defineConfig, fields } from 'v0-cms/config'
 export const productSchema = z.object({
   name: z.string().min(1),
   category: z.enum(['poultry', 'fish', 'eggs']),
-  description: z.string().min(1),
+  description: z.string().optional().default(''),
   sort: z.number().int().nonnegative(),
   active: z.boolean().default(true),
   formats: z.array(z.string()).default([]),

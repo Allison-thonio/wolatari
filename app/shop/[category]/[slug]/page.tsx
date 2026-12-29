@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, Check, MessageCircle, Phone } from 'lucide-react'
+import { getProductDescription } from '@/content/catalog'
 import { OutletSelector } from '@/components/shared/outlet-selector'
 import { PhotoPlaceholder } from '@/components/shared/photo-placeholder'
 import { getPublicAvailability, resolveAvailability } from '@/lib/availability'
@@ -24,9 +25,12 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const { category, slug } = await params
   const product = await getProduct(slug)
   if (!product || product.data.category !== category) return { title: 'Product' }
+  const description =
+    getProductDescription(product.slug, product.data.description) ??
+    `Contact a Wolatari outlet to check availability and price for ${product.data.name}.`
   return buildPageMetadata({
     title: product.data.name,
-    description: product.data.description,
+    description,
     canonical: `/shop/${category}/${slug}`,
   })
 }
@@ -44,6 +48,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
     ? resolveAvailability(availabilityRows, selectedOutlet.slug, selectedOutlet.data.name, product.slug)
     : undefined
 
+  const description = getProductDescription(product.slug, product.data.description)
   const price = product.data.priceNgn === null
     ? 'Call for price'
     : `${new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 }).format(product.data.priceNgn)}${product.data.priceIsEstimate ? ' (estimate)' : ''}`
@@ -65,7 +70,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
         <div className="product-detail-copy">
           <p className="product-category">{categoryLabels[product.data.category]}</p>
           <h1>{product.data.name}</h1>
-          <p className="product-detail-description">{product.data.description}</p>
+          {description && <p className="product-detail-description">{description}</p>}
           <p className="detail-price">{price}</p>
           {selectedOutlet && (
             <div className="product-outlet-row">

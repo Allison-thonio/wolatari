@@ -17,6 +17,15 @@ const contentSecurityPolicy = [
 
 const nextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      {
+        source: '/shop/eggs/eggs',
+        destination: '/shop/eggs/farm-eggs',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       {

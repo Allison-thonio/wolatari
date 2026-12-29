@@ -168,7 +168,7 @@
     bottom: 0;
     z-index: 45;
     display: grid;
-    grid-template-columns: 1.9fr 1fr 1fr;
+    grid-template-columns: 1.5fr 0.9fr 1.2fr;
     align-items: stretch;
     gap: 8px;
     height: calc(64px + env(safe-area-inset-bottom));
@@ -611,10 +611,15 @@
   .format-list h2,
   .outlet-detail-address,
   .outlet-kind,
-  .product-category {
+  .product-category,
+  .photo-placeholder-label,
+  .outlet-selector,
+  .outlet-selector select,
+  .detail-availability {
     font-size: 16px !important;
     line-height: 1.5;
   }
+  .outlet-selector select { min-height: 48px; }
   .form-field input,
   .form-field select,
   .form-field textarea {

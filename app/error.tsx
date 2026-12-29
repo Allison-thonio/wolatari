@@ -11,7 +11,7 @@ export default function ErrorPage({
   return (
     <main className="site-shell page-section status-page">
       <p className="eyebrow">Something went wrong</p>
-      <h1>We hit a <em>snag.</em></h1>
+      <h1>We hit a snag.</h1>
       <p className="status-copy">
         Please try loading this page again. If the problem continues, contact one of our outlets directly.
       </p>

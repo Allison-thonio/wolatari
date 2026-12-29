@@ -40,7 +40,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       <div className="breadcrumb"><Link href="/shop">Shop</Link><span aria-hidden="true">/</span><span>{categoryLabels[selectedCategory]}</span></div>
       <div className="page-intro compact-intro">
         <p className="eyebrow">Wolatari catalogue</p>
-        <h1>{categoryLabels[selectedCategory]} from <em>our farm.</em></h1>
+        <h1>{categoryLabels[selectedCategory]} from our farm.</h1>
         <p>Ask an outlet to confirm current availability, format and price.</p>
       </div>
       <div className="category-filter" aria-label="Product categories">

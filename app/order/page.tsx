@@ -32,9 +32,9 @@ export default async function OrderPage({ searchParams }: OrderPageProps) {
         <div className="order-layout">
           <div className="order-aside">
             <p className="order-aside-kicker">Wolatari Multipurpose Farms</p>
-            <h2>One message starts the conversation.</h2>
-            <p>Your enquiry opens in WhatsApp. You review it and choose whether to send it.</p>
-            <p className="order-aside-small">This website does not store orders or personal details. A WhatsApp enquiry is not a confirmed order.</p>
+            <h2>One message starts your order.</h2>
+            <p>Your order opens in WhatsApp. You review it and choose whether to send it.</p>
+            <p className="order-aside-small">This website does not store orders or personal details. A WhatsApp order message is confirmed once the outlet replies.</p>
           </div>
           <OrderInquiryForm
             key={selectedProduct?.slug ?? 'default'}

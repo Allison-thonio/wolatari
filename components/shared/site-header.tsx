@@ -31,8 +31,7 @@ export async function SiteHeader() {
             <Link href="/#ordering">How to order</Link>
           </nav>
           <Link href="/order" className="header-cta">
-            Make an enquiry
-            <span aria-hidden="true">↗</span>
+            Order now
           </Link>
         </div>
       </header>

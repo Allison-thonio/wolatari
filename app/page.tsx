@@ -92,12 +92,12 @@ export default async function HomePage() {
         <div className="site-shell ordering-inner">
           <div className="ordering-intro">
             <h2>Talk to the outlet. We&apos;ll take it from there.</h2>
-            <p>Prices and availability can change. Send an enquiry to your chosen outlet and confirm the details directly with the team.</p>
-            <Link href="/order" className="button button-light">Start an enquiry</Link>
+            <p>Prices and availability can change. Send an order to your chosen outlet and confirm the details directly with the team.</p>
+            <Link href="/order" className="button button-light">Start an order</Link>
           </div>
           <ol className="ordering-steps">
             <li><span>1</span><div><h3>Choose what you need</h3><p>Browse the products and pick an outlet.</p></div></li>
-            <li><span>2</span><div><h3>Send a WhatsApp message</h3><p>Your enquiry is prepared for the outlet you select.</p></div></li>
+            <li><span>2</span><div><h3>Send a WhatsApp message</h3><p>Your order is prepared for the outlet you select.</p></div></li>
             <li><span>3</span><div><h3>Confirm the details</h3><p>The outlet can confirm price, availability and collection.</p></div></li>
           </ol>
         </div>
@@ -120,7 +120,7 @@ export default async function HomePage() {
           <div>
             <h2>Looking for something fresh?</h2>
           </div>
-          <Link href="/order" className="button button-primary">Ask an outlet <ArrowUpRight aria-hidden="true" size={17} /></Link>
+          <Link href="/order" className="button button-primary">Order now</Link>
         </div>
       </section>
     </main>

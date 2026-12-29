@@ -28,7 +28,7 @@ export function OrderInquiryForm({
     if (!outlet || !name || !phone) return
 
     const message = [
-      'Hello Wolatari Farms, I would like to make an enquiry.',
+      'Hello Wolatari Farms, I would like to place an order.',
       `Product: ${productName}`,
       `Name: ${name}`,
       `Phone: ${phone}`,
